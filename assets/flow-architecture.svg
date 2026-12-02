@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Flow ecosystem — AI systems architecture</title>
+  <desc id="desc">Arrows point from consumers to dependencies. AgentFlow uses DocFlow, DocFlow optionally uses GPUFlow, and ShortsFlow uses GPUFlow. AgentFlow and DocFlow are planned; ShortsFlow and GPUFlow are public projects.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e1827"/><stop offset="1" stop-color="#111e32"/></linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#102d33"/><stop offset="1" stop-color="#152a35"/></linearGradient>
+    <marker id="arrowPlan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9ba9bd"/></marker>
+    <marker id="arrowLive" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5eead4"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="558" rx="22" fill="url(#bg)" stroke="#2e4059" stroke-width="2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="35" y="39" font-size="13" font-weight="700" fill="#5eead4" letter-spacing="2">FLOW / SYSTEMS</text>
+    <text x="35" y="71" font-size="25" font-weight="700" fill="#f3f7ff">From inference to automation</text>
+    <text x="925" y="42" text-anchor="end" font-size="13" fill="#9ba9bd">Consumer to dependency</text>
+    <path d="M35 90 H925" stroke="#2e4059"/>
+    <!-- Row labels -->
+    <g fill="#9ba9bd" font-size="13" font-weight="600" letter-spacing="1">
+      <text x="35" y="124">03 / AUTOMATION</text>
+      <text x="35" y="268">02 / APPLICATIONS</text>
+      <text x="35" y="422">01 / INFRASTRUCTURE</text>
+    </g>
+    <!-- AgentFlow, centered above DocFlow (not ShortsFlow) -->
+    <rect x="245" y="103" width="310" height="91" rx="12" stroke="#8b9ab4" stroke-dasharray="6 5" fill="#19263b"/>
+    <text x="265" y="132" font-size="22" font-weight="700" fill="#eef4ff">AgentFlow</text>
+    <text x="265" y="155" font-size="13" fill="#b4c1d4">Enterprise AI · MCP · ERP</text>
+    <text x="265" y="176" font-size="12" fill="#b4c1d4">PLANNED</text>
+    <!-- Application cards -->
+    <rect x="245" y="243" width="310" height="99" rx="12" stroke="#8b9ab4" stroke-dasharray="6 5" fill="#19263b"/>
+    <text x="265" y="274" font-size="22" font-weight="700" fill="#eef4ff">DocFlow</text>
+    <text x="265" y="299" font-size="13" fill="#b4c1d4">Document AI · OCR · RAG</text>
+    <text x="265" y="322" font-size="12" fill="#b4c1d4">PLANNED</text>
+    <rect x="585" y="243" width="310" height="99" rx="12" stroke="#5eead4" fill="#142c38"/>
+    <text x="605" y="274" font-size="22" font-weight="700" fill="#eef4ff">ShortsFlow</text>
+    <text x="605" y="299" font-size="13" fill="#b4c1d4">Multimodal video · Media pipelines</text>
+    <text x="605" y="322" font-size="12" fill="#5eead4">PUBLIC / ACTIVE</text>
+    <!-- Infrastructure card, with separate attachment points -->
+    <rect x="245" y="397" width="650" height="92" rx="12" stroke="#5eead4" fill="url(#base)"/>
+    <text x="265" y="430" font-size="23" font-weight="700" fill="#eef4ff">GPUFlow</text>
+    <text x="265" y="454" font-size="14" fill="#b4c1d4">DAG scheduling · Resource admission · Model lifecycle · Telemetry</text>
+    <text x="265" y="475" font-size="12" fill="#5eead4">PUBLIC / ACTIVE</text>
+    <!-- Clearly separated consumer-to-dependency edges -->
+    <path d="M400 194 V243" stroke="#9ba9bd" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowPlan)"/>
+    <text x="415" y="221" font-size="12" fill="#b4c1d4">Knowledge API / MCP</text>
+    <path d="M400 342 V397" stroke="#9ba9bd" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowPlan)"/>
+    <text x="415" y="371" font-size="12" fill="#b4c1d4">Optional local inference</text>
+    <path d="M740 342 V397" stroke="#5eead4" stroke-width="2.3" fill="none" marker-end="url(#arrowLive)"/>
+    <text x="755" y="371" font-size="12" fill="#5eead4">Uses library</text>
+    <!-- legend -->
+    <path d="M35 511 H925" stroke="#2e4059"/>
+    <path d="M35 535 H62" stroke="#5eead4" stroke-width="2"/>
+    <text x="73" y="539" font-size="12" fill="#b4c1d4">Existing code integration</text>
+    <path d="M270 535 H297" stroke="#9ba9bd" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="308" y="539" font-size="12" fill="#b4c1d4">Planned integration</text>
+    <text x="925" y="539" text-anchor="end" font-size="12" fill="#9ba9bd">Independent components · Shared infrastructure</text>
+  </g>
+</svg>
