@@ -2,7 +2,7 @@
 
 **Applied AI & Machine Learning Engineer**
 
-I build local AI systems for hardware with limited memory, from single-GPU inference orchestration to multimodal video and document intelligence. My background is in industrial computer vision, real-time image processing, and edge inference.
+I build AI systems for local inference on memory-constrained hardware, multimodal video, document intelligence, and human-reviewed ERP workflows. My background is in industrial computer vision, real-time image processing, and edge inference.
 
 [Website](https://denizeryilmaz.com.tr) · [Open-source projects](#open-source-projects) · [Research](#research) · [Türkçe](#türkçe)
 
@@ -32,11 +32,17 @@ Imports DocFlow packages over HTTP and searches them with revision-aware hybrid 
 
 The cross-service contract test covers package sync, revision filtering, and citation previews. [Repository](https://github.com/DenizEryilmaz/RagFlow) · [Quick start](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md) · [Contract test](https://github.com/DenizEryilmaz/RagFlow/blob/main/tests/contract/test_agentflow_consumer.py)
 
+### AgentFlow · Evidence-grounded ERP workflows
+
+Analyzes company-scoped Odoo records alongside revision-pinned contracts and policies. It drafts follow-ups for collections, vendor bill discrepancies, and sales policy checks. An ERP write requires one person to submit the proposal and a different authorized person to approve it.
+
+The integration test covers document ingestion, cited recommendations, and approved execution against an Odoo emulator. [Repository](https://github.com/DenizEryilmaz/AgentFlow) · [Approval workflow](https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate) · [Integration test](https://github.com/DenizEryilmaz/AgentFlow/blob/main/tests/integration/test_full_stack_docflow_ragflow_agentflow.py)
+
 ## How the projects connect
 
-![GPUFlow schedules ShortsFlow renders and can optionally schedule DocFlow batch jobs. DocFlow sends prepared document packages over HTTP to RagFlow. RagFlow exposes a read-only tool adapter for AgentFlow, which is in development.](./assets/flow-projects.svg)
+![GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs AgentFlow's playbook task graph with simulated resource budgets. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for document ingestion and RagFlow for citations.](./assets/flow-architecture-map.svg)
 
-RagFlow already exposes read-only tools for retrieval, citation expansion, revision comparison, and answers. **AgentFlow** is in development and will use that interface. [Read-only adapter](https://github.com/DenizEryilmaz/RagFlow/blob/main/src/ragflow/integrations/agentflow_tools.py)
+AgentFlow integrates with DocFlow and RagFlow over HTTP. Its GPUFlow task graph uses a simulated RAM and VRAM budget and records checkpoints and scheduling traces. [Document integration](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/bridge/ingest_bridge.py) · [GPUFlow integration](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/orchestration/gpuflow_adapters.py)
 
 ## Research
 
@@ -52,4 +58,8 @@ RagFlow already exposes read-only tools for retrieval, citation expansion, revis
 
 Bilgisayar mühendisliği mezunuyum. Uygulamalı yapay zekâ, endüstriyel bilgisayarlı görü ve gerçek zamanlı görüntü işleme üzerine çalışıyorum. Geliştirdiğim açık kaynak projelerde modelleri sınırlı donanımda çalıştırmaya, iş akışlarını ölçmeye ve kesintiden sonra sürdürebilmeye odaklanıyorum.
 
-**GPUFlow** tek GPU’da çıkarım görevlerini yönetiyor. **ShortsFlow** bu altyapıyla yerelde video üretiyor. **DocFlow** belgeleri aramaya hazırlıyor. İsteğe bağlı GPUFlow adaptörü, belge işleme adımlarını RAM ve VRAM bütçelerine göre zamanlıyor. **RagFlow** ilgili metni bulup alıntıları kaynak sayfaya bağlıyor ve Ollama ile GPU veya CPU üzerinde yerel yanıt üretebiliyor. Araştırmalarımda nöro-sembolik modellerin kararlarını ve açıklamalarının farklı eğitim koşullarındaki tutarlılığını inceliyorum.
+**GPUFlow** tek GPU’da çıkarım görevlerini yönetiyor. **ShortsFlow** bu altyapıyla yerelde video üretiyor. **DocFlow** belgeleri aramaya hazırlıyor. İsteğe bağlı GPUFlow adaptörü, belge işleme adımlarını RAM ve VRAM bütçelerine göre zamanlıyor. **RagFlow** ilgili metni bulup alıntıları kaynak sayfaya bağlıyor ve Ollama ile GPU veya CPU üzerinde yerel yanıt üretebiliyor.
+
+**AgentFlow**, Odoo kayıtlarını sözleşme ve politika alıntılarıyla birlikte değerlendirip işlem taslağı hazırlıyor. ERP’ye yazmadan önce öneriyi sunan kişiden ayrı bir yetkilinin onayı gerekiyor.
+
+Araştırmalarımda nöro-sembolik modellerin kararlarını ve açıklamalarının farklı eğitim koşullarındaki tutarlılığını inceliyorum.
