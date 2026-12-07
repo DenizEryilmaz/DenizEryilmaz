@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
   <title id="title">How the Flow projects connect</title>
-  <desc id="desc">GPUFlow schedules ShortsFlow renders, optionally schedules DocFlow batch jobs, and runs AgentFlow's playbook task graph with simulated resource budgets. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for document ingestion and RagFlow for citations.</desc>
+  <desc id="desc">GPUFlow schedules ShortsFlow renders, can schedule DocFlow batch jobs, and runs AgentFlow's playbook task graph with simulated resource budgets. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for document ingestion and RagFlow for citations.</desc>
   <rect x="1" y="1" width="958" height="448" rx="20" fill="#101b2c" stroke="#35445c" stroke-width="2"/>
 
   <g fill="none" stroke="#77e0ca" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -9,7 +9,7 @@
     <path d="M578 222H668"/>
     <path d="M467 265V298H723V319"/>
     <path d="M826 265V319"/>
-    <path d="M264 169H305V222H349" stroke="#9eabc0" stroke-dasharray="6 6"/>
+    <path d="M264 169H305V222H349"/>
   </g>
   <g fill="#77e0ca">
     <path d="M344 75L353 80L344 85Z"/>
@@ -17,12 +17,11 @@
     <path d="M663 217L672 222L663 227Z"/>
     <path d="M718 314L723 323L728 314Z"/>
     <path d="M821 314L826 323L831 314Z"/>
-    <path d="M344 217L353 222L344 227Z" fill="#9eabc0"/>
+    <path d="M344 217L353 222L344 227Z"/>
   </g>
 
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
     <g fill="#aebbd0" font-size="16" text-anchor="middle">
-      <text x="305" y="248">Optional</text>
       <text x="626" y="207">Packages</text>
       <text x="570" y="285">Ingestion API</text>
       <text x="846" y="300" text-anchor="start">Citations</text>

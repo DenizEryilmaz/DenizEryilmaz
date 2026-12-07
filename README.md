@@ -40,7 +40,7 @@ The integration test covers document ingestion, cited recommendations, and appro
 
 ## How the projects connect
 
-![GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs AgentFlow's playbook task graph with simulated resource budgets. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for document ingestion and RagFlow for citations.](./assets/flow-architecture-map.svg)
+![GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs AgentFlow's playbook task graph with simulated resource budgets. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for document ingestion and RagFlow for citations.](./assets/flow-project-map.svg)
 
 AgentFlow integrates with DocFlow and RagFlow over HTTP. Its GPUFlow task graph uses a simulated RAM and VRAM budget and records checkpoints and scheduling traces. [Document integration](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/bridge/ingest_bridge.py) · [GPUFlow integration](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/orchestration/gpuflow_adapters.py)
 
