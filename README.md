@@ -34,7 +34,7 @@ The cross-service contract test covers package sync, revision filtering, and cit
 
 ## How the projects connect
 
-![GPUFlow schedules ShortsFlow renders and can optionally schedule DocFlow batch jobs. DocFlow sends prepared document packages over HTTP to RagFlow. RagFlow exposes a read-only tool adapter for the planned AgentFlow project.](./assets/flow-architecture.svg)
+![GPUFlow schedules ShortsFlow renders and can optionally schedule DocFlow batch jobs. DocFlow sends prepared document packages over HTTP to RagFlow. RagFlow exposes a read-only tool adapter for the planned AgentFlow project.](./assets/project-connections.svg)
 
 RagFlow already exposes read-only tools for retrieval, citation expansion, revision comparison, and answers. **AgentFlow** is the planned consumer of that interface. [Read-only adapter](https://github.com/DenizEryilmaz/RagFlow/blob/main/src/ragflow/integrations/agentflow_tools.py)
 
