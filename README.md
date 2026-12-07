@@ -22,13 +22,13 @@ A two-scene test on an **RTX 5060 (8 GB)** completed a hybrid render using FFmpe
 
 ### DocFlow · Local document preparation
 
-Converts PDFs and images into reusable document packages with text, tables, reading order, page coordinates, and quality flags. PyMuPDF handles native PDFs, and Docling adds layout analysis and OCR. An optional GPUFlow adapter orchestrates batch processing.
+Converts PDFs and images into reusable document packages with text, tables, reading order, page coordinates, and quality flags. PyMuPDF handles native PDFs, and Docling adds layout analysis and OCR. Its optional GPUFlow adapter schedules CPU preflight, Docling OCR, and packaging as a task graph with RAM and VRAM budgets. It manages model loading and unloading and can resume from verified stage checkpoints.
 
 The native extraction baseline achieved **0.846 mean token F1** and **0.944 Turkish diacritic recall** on **180 OCRTurk pages**. [Repository](https://github.com/DenizEryilmaz/DocFlow) · [Benchmark](https://github.com/DenizEryilmaz/DocFlow/blob/main/benchmarks/runs/external_ocrturk/summary.json) · [GPUFlow adapter](https://github.com/DenizEryilmaz/DocFlow/blob/main/src/docflow/integrations/gpuflow_adapter.py)
 
 ### RagFlow · Local retrieval and cited answers
 
-Imports DocFlow packages over HTTP and searches them with revision-aware hybrid retrieval. Results link back to quoted text and the original page, with coordinates when available. The default workflow runs on CPU and supports extractive answers. Ollama can optionally generate answers locally.
+Imports DocFlow packages over HTTP and searches them with revision-aware hybrid retrieval. Results link back to quoted text and the original page, with coordinates when available. The default retrieval and extractive answer modes run on CPU. Optional neural retrieval can use CUDA, and Ollama can generate local answers on GPU or CPU.
 
 The cross-service contract test covers package sync, revision filtering, and citation previews. [Repository](https://github.com/DenizEryilmaz/RagFlow) · [Quick start](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md) · [Contract test](https://github.com/DenizEryilmaz/RagFlow/blob/main/tests/contract/test_agentflow_consumer.py)
 
@@ -52,4 +52,4 @@ RagFlow already exposes read-only tools for retrieval, citation expansion, revis
 
 Bilgisayar mühendisliği mezunuyum. Uygulamalı yapay zekâ, endüstriyel bilgisayarlı görü ve gerçek zamanlı görüntü işleme üzerine çalışıyorum. Geliştirdiğim açık kaynak projelerde modelleri sınırlı donanımda çalıştırmaya, iş akışlarını ölçmeye ve kesintiden sonra sürdürebilmeye odaklanıyorum.
 
-**GPUFlow** tek GPU’da çıkarım görevlerini yönetiyor. **ShortsFlow** bu altyapıyla yerelde video üretiyor. **DocFlow** belgeleri aramaya hazırlıyor, **RagFlow** ise ilgili metni bulup alıntıları kaynak sayfaya bağlıyor. Araştırmalarımda nöro-sembolik modellerin kararlarını ve açıklamalarının farklı eğitim koşullarındaki tutarlılığını inceliyorum.
+**GPUFlow** tek GPU’da çıkarım görevlerini yönetiyor. **ShortsFlow** bu altyapıyla yerelde video üretiyor. **DocFlow** belgeleri aramaya hazırlıyor. İsteğe bağlı GPUFlow adaptörü, belge işleme adımlarını RAM ve VRAM bütçelerine göre zamanlıyor. **RagFlow** ilgili metni bulup alıntıları kaynak sayfaya bağlıyor ve Ollama ile GPU veya CPU üzerinde yerel yanıt üretebiliyor. Araştırmalarımda nöro-sembolik modellerin kararlarını ve açıklamalarının farklı eğitim koşullarındaki tutarlılığını inceliyorum.
