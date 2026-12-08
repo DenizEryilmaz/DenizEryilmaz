@@ -9,15 +9,15 @@ I build local AI systems for memory-constrained hardware, with a background in i
 ## How the projects connect
 
 <picture>
-  <source media="(max-width: 860px)" srcset="https://raw.githubusercontent.com/DenizEryilmaz/DenizEryilmaz/main/assets/flow-project-map-mobile.svg">
-  <img src="./assets/flow-project-map.svg" alt="GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs the AgentFlow playbook task graph. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for ingestion and RagFlow for citations." width="100%">
+  <source media="(max-width: 860px)" srcset="https://raw.githubusercontent.com/DenizEryilmaz/DenizEryilmaz/main/assets/flow-ecosystem-mobile.svg">
+  <img src="./assets/flow-ecosystem.svg" alt="GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs the AgentFlow playbook task graph. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for ingestion and RagFlow for citations." width="100%">
 </picture>
 
 ## Projects
 
-### [AgentFlow](https://github.com/DenizEryilmaz/AgentFlow) · Human-approved ERP
+### [AgentFlow](https://github.com/DenizEryilmaz/AgentFlow) · Evidence-grounded AI agents
 
-Drafts Odoo actions from cited evidence. A separate authorized reviewer approves each proposal before the worker rechecks the live record and writes. [Approval workflow](https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate)
+Runs AI workflows with source citations, checkpoints, and human approval. In its Odoo integration, a separate reviewer approves each proposal before the worker rechecks the live record and writes. [Approval workflow](https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate)
 
 <a href="https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate"><img src="./assets/agentflow-approval-flow.svg" alt="AgentFlow approval flow: Odoo records and cited evidence, reviewable draft, approval by a separate reviewer, then a live check and Odoo write." width="600"></a>
 
