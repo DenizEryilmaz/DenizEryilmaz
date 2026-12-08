@@ -15,7 +15,7 @@ I build local AI systems for memory-constrained hardware, with a background in i
 
 ## Projects
 
-### [AgentFlow](https://github.com/DenizEryilmaz/AgentFlow) · Evidence-grounded AI agents
+### [AgentFlow](https://github.com/DenizEryilmaz/AgentFlow) · Odoo-Integrated Enterprise AI Layer
 
 Runs AI workflows with source citations, checkpoints, and human approval. In its Odoo integration, a separate reviewer approves each proposal before the worker rechecks the live record and writes. [Approval workflow](https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate)
 
