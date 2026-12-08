@@ -2,64 +2,53 @@
 
 **Applied AI & Machine Learning Engineer**
 
-I build AI systems for local inference on memory-constrained hardware, multimodal video, document intelligence, and human-reviewed ERP workflows. My background is in industrial computer vision, real-time image processing, and edge inference.
+I build local AI systems for memory-constrained hardware, with a background in industrial computer vision and edge inference.
 
-[Website](https://denizeryilmaz.com.tr) · [Open-source projects](#open-source-projects) · [Research](#research) · [Türkçe](#türkçe)
+[Website](https://denizeryilmaz.com.tr) · [Projects](#projects) · [Research](#research) · [Türkçe](#türkçe)
 
-## Open-source projects
+## Projects
 
-### GPUFlow · Local inference orchestration
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/DenizEryilmaz/ShortsFlow#interface-preview"><img src="https://raw.githubusercontent.com/DenizEryilmaz/ShortsFlow/c8af262d24d1bd8d8e463ee55ad918d72b61fa84/docs/screenshots/episode-storyboard.png" alt="ShortsFlow episode workspace with a visual storyboard and per-scene rendering stages" width="100%"></a>
+<p><strong><a href="https://github.com/DenizEryilmaz/ShortsFlow">ShortsFlow</a></strong><br>
+Local AI video studio with storyboarding, narration, captions, and a GPU-free demo.</p>
+<a href="https://github.com/DenizEryilmaz/ShortsFlow/blob/main/benchmarks/reports/rtx-5060-smoke.md">Two-scene RTX 5060 test</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/DenizEryilmaz/AgentFlow#quick-start"><img src="./assets/agentflow-demo-console.png" alt="AgentFlow operator console running with demo data" width="100%"></a>
+<p><strong><a href="https://github.com/DenizEryilmaz/AgentFlow">AgentFlow</a></strong><br>
+Odoo assistant that drafts actions from cited evidence and requires a separate human approver.</p>
+<a href="https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate">Approval workflow</a>
+</td>
+</tr>
+</table>
 
-A dependency-free Python library that schedules task graphs on a single GPU. It manages RAM and VRAM budgets, keeps track of resident models, and resumes from verified stage outputs.
+### Inference and document tools
 
-In the standalone **24-task scheduler simulation**, the resource-aware policy reduced model switches from **23 to 2**. [Repository](https://github.com/DenizEryilmaz/GPUFlow) · [v0.3.0 release](https://github.com/DenizEryilmaz/GPUFlow/releases/tag/v0.3.0) · [Example and results](https://github.com/DenizEryilmaz/GPUFlow#standalone-example)
+- **[GPUFlow](https://github.com/DenizEryilmaz/GPUFlow)** — Schedules local inference on one GPU and resumes from verified checkpoints. [23 → 2 model switches in simulation](https://github.com/DenizEryilmaz/GPUFlow#standalone-example)
+- **[DocFlow](https://github.com/DenizEryilmaz/DocFlow)** — Turns PDFs and scans into structured text, tables, and page coordinates. [0.846 token F1 on 180 OCRTurk pages](https://github.com/DenizEryilmaz/DocFlow/blob/main/benchmarks/runs/external_ocrturk/summary.json)
+- **[RagFlow](https://github.com/DenizEryilmaz/RagFlow)** — Searches document revisions and returns page-level citations. [Local demo and Ollama setup](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md)
 
-### ShortsFlow · Local AI video studio
+<details>
+<summary><strong>Architecture and engineering details</strong></summary>
 
-Turns stories into multi-scene videos with a visual storyboard, local narration, synchronized captions, and video export. GPUFlow schedules rendering tasks and reuses completed stages. A GPU-free demo mode is available.
+![GPUFlow schedules ShortsFlow renders and can schedule DocFlow batch jobs. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for ingestion, RagFlow for citations, and GPUFlow for a playbook task graph with simulated resource budgets.](./assets/flow-project-map.svg)
 
-A two-scene test on an **RTX 5060 (8 GB)** completed a hybrid render using FFmpeg camera motion for one scene and LTX-Video for the other. [Repository](https://github.com/DenizEryilmaz/ShortsFlow) · [Interface preview](https://github.com/DenizEryilmaz/ShortsFlow#interface-preview) · [GPU test report](https://github.com/DenizEryilmaz/ShortsFlow/blob/main/benchmarks/reports/rtx-5060-smoke.md)
+- **GPUFlow** tracks RAM, VRAM, and model residency on a single host. [v0.3.0 release](https://github.com/DenizEryilmaz/GPUFlow/releases/tag/v0.3.0)
+- **DocFlow** uses PyMuPDF for native extraction and Docling for layout analysis and OCR. Its optional GPUFlow adapter schedules batch stages. PyMuPDF reached 0.944 Turkish diacritic recall on the same OCRTurk corpus. [GPUFlow adapter](https://github.com/DenizEryilmaz/DocFlow/blob/main/src/docflow/integrations/gpuflow_adapter.py)
+- **RagFlow** runs retrieval and extractive answers on CPU by default. Neural retrieval can use CUDA, and answer generation can run locally through Ollama. [Cross-service test](https://github.com/DenizEryilmaz/RagFlow/blob/main/tests/contract/test_agentflow_consumer.py)
+- **AgentFlow** uses DocFlow and RagFlow over HTTP. Its GPUFlow task graph records checkpoints and traces under simulated RAM and VRAM budgets. [Orchestration code](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/orchestration/gpuflow_adapters.py) · [Integration test](https://github.com/DenizEryilmaz/AgentFlow/blob/main/tests/integration/test_full_stack_docflow_ragflow_agentflow.py)
 
-### DocFlow · Local document preparation
-
-Converts PDFs and images into reusable document packages with text, tables, reading order, page coordinates, and quality flags. PyMuPDF handles native PDFs, and Docling adds layout analysis and OCR. Its optional GPUFlow adapter schedules CPU preflight, Docling OCR, and packaging as a task graph with RAM and VRAM budgets. It manages model loading and unloading and can resume from verified stage checkpoints.
-
-The native extraction baseline achieved **0.846 mean token F1** and **0.944 Turkish diacritic recall** on **180 OCRTurk pages**. [Repository](https://github.com/DenizEryilmaz/DocFlow) · [Benchmark](https://github.com/DenizEryilmaz/DocFlow/blob/main/benchmarks/runs/external_ocrturk/summary.json) · [GPUFlow adapter](https://github.com/DenizEryilmaz/DocFlow/blob/main/src/docflow/integrations/gpuflow_adapter.py)
-
-### RagFlow · Local retrieval and cited answers
-
-Imports DocFlow packages over HTTP and searches them with revision-aware hybrid retrieval. Results link back to quoted text and the original page, with coordinates when available. The default retrieval and extractive answer modes run on CPU. Optional neural retrieval can use CUDA, and Ollama can generate local answers on GPU or CPU.
-
-The cross-service contract test covers package sync, revision filtering, and citation previews. [Repository](https://github.com/DenizEryilmaz/RagFlow) · [Quick start](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md) · [Contract test](https://github.com/DenizEryilmaz/RagFlow/blob/main/tests/contract/test_agentflow_consumer.py)
-
-### AgentFlow · Evidence-grounded ERP workflows
-
-Analyzes company-scoped Odoo records alongside revision-pinned contracts and policies. It drafts follow-ups for collections, vendor bill discrepancies, and sales policy checks. An ERP write requires one person to submit the proposal and a different authorized person to approve it.
-
-The integration test covers document ingestion, cited recommendations, and approved execution against an Odoo emulator. [Repository](https://github.com/DenizEryilmaz/AgentFlow) · [Approval workflow](https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate) · [Integration test](https://github.com/DenizEryilmaz/AgentFlow/blob/main/tests/integration/test_full_stack_docflow_ragflow_agentflow.py)
-
-## How the projects connect
-
-![GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs AgentFlow's playbook task graph with simulated resource budgets. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for document ingestion and RagFlow for citations.](./assets/flow-project-map.svg)
-
-AgentFlow integrates with DocFlow and RagFlow over HTTP. Its GPUFlow task graph uses a simulated RAM and VRAM budget and records checkpoints and scheduling traces. [Document integration](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/bridge/ingest_bridge.py) · [GPUFlow integration](https://github.com/DenizEryilmaz/AgentFlow/blob/main/src/agentflow/orchestration/gpuflow_adapters.py)
+</details>
 
 ## Research
 
-**Neurosymbolic modeling of mixed-gamble decisions.** A frozen drift-diffusion model and a bounded neural correction predict four ordered responses to risky offers. Across five fits on different data splits, the combined score showed **94.79% sign agreement** on the same 864 recorded trials. The neural correction showed **67.59%**. This compares the stability of the two scores across fits. [Study and figures](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
+**Neurosymbolic modeling of mixed-gamble decisions.** Across five fits on different data splits, the combined cognitive and neural score agreed in sign on **94.79%** of trials. The neural correction agreed on **67.59%**. [Study and evaluation](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
 
-## Engineering focus
-
-- **AI systems** · Local inference, model scheduling, GPU memory, checkpoint recovery, and telemetry
-- **Computer vision** · Industrial inspection, real-time image processing, and edge deployment
-- **Applied ML** · Model evaluation, explainable ML, and reproducible experiments
+[![Sign agreement across data splits and across training seeds on a fixed split, comparing the combined decision score with the neural correction](https://raw.githubusercontent.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling/46f63e3b5f5f6c53eaa49c5a2da3f53cbc6bed08/assets/sign-agreement.png)](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
 
 ## Türkçe
 
-Bilgisayar mühendisliği mezunuyum. Uygulamalı yapay zekâ, endüstriyel bilgisayarlı görü ve gerçek zamanlı görüntü işleme üzerine çalışıyorum. Geliştirdiğim açık kaynak projelerde modelleri sınırlı donanımda çalıştırmaya, iş akışlarını ölçmeye ve kesintiden sonra sürdürebilmeye odaklanıyorum.
-
-**GPUFlow** tek GPU’da çıkarım görevlerini yönetiyor. **ShortsFlow** bu altyapıyla yerelde video üretiyor. **DocFlow** belgeleri aramaya hazırlıyor. İsteğe bağlı GPUFlow adaptörü, belge işleme adımlarını RAM ve VRAM bütçelerine göre zamanlıyor. **RagFlow** ilgili metni bulup alıntıları kaynak sayfaya bağlıyor ve Ollama ile GPU veya CPU üzerinde yerel yanıt üretebiliyor.
-
-**AgentFlow**, Odoo kayıtlarını sözleşme ve politika alıntılarıyla birlikte değerlendirip işlem taslağı hazırlıyor. ERP’ye yazmadan önce öneriyi sunan kişiden ayrı bir yetkilinin onayı gerekiyor.
-
-Araştırmalarımda nöro-sembolik modellerin kararlarını ve açıklamalarının farklı eğitim koşullarındaki tutarlılığını inceliyorum.
+Bilgisayar mühendisliği mezunuyum. Endüstriyel bilgisayarlı görü, gerçek zamanlı görüntü işleme ve uç cihazlarda çıkarım deneyimim var. Açık kaynak projelerim tek GPU’da çıkarım, yerel video üretimi, kaynak gösteren belge araması ve insan onaylı ERP iş akışlarını kapsıyor. Araştırmalarımda nöro-sembolik karar modellerinin açıklama tutarlılığını inceliyorum.
