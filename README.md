@@ -4,7 +4,7 @@
 
 I build local AI systems for memory-constrained hardware, with a background in industrial computer vision and edge inference.
 
-[Website](https://denizeryilmaz.com.tr) · [Projects](#projects) · [Research](#research) · [Türkçe](#türkçe)
+[Website](https://denizeryilmaz.com.tr) · [Projects](#projects) · [Research](#research)
 
 ## How the projects connect
 
@@ -48,7 +48,3 @@ Builds multi-scene videos with a storyboard, local narration, and synchronized c
 **Neurosymbolic modeling of mixed-gamble decisions.** Across five fits on different data splits, the combined cognitive and neural score agreed in sign on **94.79%** of trials. The neural correction agreed on **67.59%**. [Study and evaluation](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
 
 [![Sign agreement across data splits and across training seeds on a fixed split, comparing the combined decision score with the neural correction](https://raw.githubusercontent.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling/46f63e3b5f5f6c53eaa49c5a2da3f53cbc6bed08/assets/sign-agreement.png)](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
-
-## Türkçe
-
-Bilgisayar mühendisliği mezunuyum. Endüstriyel bilgisayarlı görü, gerçek zamanlı görüntü işleme ve uç cihazlarda çıkarım deneyimim var. Açık kaynak projelerim tek GPU’da çıkarım, yerel video üretimi, kaynak gösteren belge araması ve insan onaylı ERP iş akışlarını kapsıyor. Araştırmalarımda nöro-sembolik karar modellerinin açıklama tutarlılığını inceliyorum.
