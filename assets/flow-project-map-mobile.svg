@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="444" viewBox="0 0 440 444" role="img" aria-labelledby="title desc">
+  <title id="title">How the Flow projects connect</title>
+  <desc id="desc">GPUFlow schedules ShortsFlow renders and can schedule DocFlow batches. DocFlow supplies document packages to RagFlow. AgentFlow uses GPUFlow for its playbook task graph, DocFlow for ingestion, and RagFlow for citations.</desc>
+  <rect x="1" y="1" width="438" height="442" rx="18" fill="#101b2c" stroke="#35445c" stroke-width="2"/>
+  <g fill="none" stroke="#77e0ca" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M113 89V129"/>
+    <path d="M323 89V129"/>
+    <path d="M323 203V234"/>
+    <path d="M323 307V351"/>
+    <path d="M276 203V218H215V351"/>
+    <path d="M25 55H12V390H138"/>
+  </g>
+  <g fill="#77e0ca">
+    <path d="M107 122L113 131L119 122Z"/>
+    <path d="M317 122L323 131L329 122Z"/>
+    <path d="M317 227L323 236L329 227Z"/>
+    <path d="M317 344L323 353L329 344Z"/>
+    <path d="M209 344L215 353L221 344Z"/>
+    <path d="M130 384L139 390L130 396Z"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="25" y="21" width="390" height="68" rx="11" fill="#143137" stroke="#3b8d82"/>
+    <g fill="#172538" stroke="#3d526e">
+      <rect x="25" y="134" width="177" height="69" rx="11"/>
+      <rect x="232" y="134" width="183" height="69" rx="11"/>
+      <rect x="232" y="238" width="183" height="69" rx="11"/>
+      <rect x="142" y="355" width="273" height="69" rx="11"/>
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <g fill="#f2f6fc" font-size="26" font-weight="700">
+      <text x="41" y="50">GPUFlow</text>
+      <text x="41" y="164">ShortsFlow</text>
+      <text x="248" y="164">DocFlow</text>
+      <text x="248" y="268">RagFlow</text>
+      <text x="158" y="385">AgentFlow</text>
+    </g>
+    <g fill="#b6c4d8" font-size="18">
+      <text x="41" y="74">Single-GPU scheduling</text>
+      <text x="41" y="188">Video studio</text>
+      <text x="248" y="188">Document prep</text>
+      <text x="248" y="292">Cited retrieval</text>
+      <text x="158" y="409">Human-approved ERP</text>
+    </g>
+  </g>
+</svg>

@@ -6,24 +6,26 @@ I build local AI systems for memory-constrained hardware, with a background in i
 
 [Website](https://denizeryilmaz.com.tr) · [Projects](#projects) · [Research](#research) · [Türkçe](#türkçe)
 
+## How the projects connect
+
+<picture>
+  <source media="(max-width: 860px)" srcset="https://raw.githubusercontent.com/DenizEryilmaz/DenizEryilmaz/main/assets/flow-project-map-mobile.svg">
+  <img src="./assets/flow-project-map.svg" alt="GPUFlow schedules ShortsFlow renders, can schedule DocFlow batches, and runs the AgentFlow playbook task graph. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for ingestion and RagFlow for citations." width="100%">
+</picture>
+
 ## Projects
 
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
+### [AgentFlow](https://github.com/DenizEryilmaz/AgentFlow) · Human-approved ERP
+
+Drafts Odoo actions from cited evidence. A separate authorized reviewer approves each proposal before the worker rechecks the live record and writes. [Approval workflow](https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate)
+
+<a href="https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate"><img src="./assets/agentflow-approval-flow.svg" alt="AgentFlow approval flow: Odoo records and cited evidence, reviewable draft, approval by a separate reviewer, then a live check and Odoo write." width="600"></a>
+
+### [ShortsFlow](https://github.com/DenizEryilmaz/ShortsFlow) · Local AI video studio
+
+Builds multi-scene videos with a storyboard, local narration, and synchronized captions. [Two-scene RTX 5060 test](https://github.com/DenizEryilmaz/ShortsFlow/blob/main/benchmarks/reports/rtx-5060-smoke.md) · [GPU-free demo](https://github.com/DenizEryilmaz/ShortsFlow#quick-start)
+
 <a href="https://github.com/DenizEryilmaz/ShortsFlow#interface-preview"><img src="https://raw.githubusercontent.com/DenizEryilmaz/ShortsFlow/c8af262d24d1bd8d8e463ee55ad918d72b61fa84/docs/screenshots/episode-storyboard.png" alt="ShortsFlow episode workspace with a visual storyboard and per-scene rendering stages" width="100%"></a>
-<p><strong><a href="https://github.com/DenizEryilmaz/ShortsFlow">ShortsFlow</a></strong><br>
-Local AI video studio with storyboarding, narration, captions, and a GPU-free demo.</p>
-<a href="https://github.com/DenizEryilmaz/ShortsFlow/blob/main/benchmarks/reports/rtx-5060-smoke.md">Two-scene RTX 5060 test</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/DenizEryilmaz/AgentFlow#quick-start"><img src="./assets/agentflow-demo-console.png" alt="AgentFlow operator console running with demo data" width="100%"></a>
-<p><strong><a href="https://github.com/DenizEryilmaz/AgentFlow">AgentFlow</a></strong><br>
-Odoo assistant that drafts actions from cited evidence and requires a separate human approver.</p>
-<a href="https://github.com/DenizEryilmaz/AgentFlow#the-approval-gate">Approval workflow</a>
-</td>
-</tr>
-</table>
 
 ### Inference and document tools
 
@@ -32,9 +34,7 @@ Odoo assistant that drafts actions from cited evidence and requires a separate h
 - **[RagFlow](https://github.com/DenizEryilmaz/RagFlow)** — Searches document revisions and returns page-level citations. [Local demo and Ollama setup](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md)
 
 <details>
-<summary><strong>Architecture and engineering details</strong></summary>
-
-![GPUFlow schedules ShortsFlow renders and can schedule DocFlow batch jobs. DocFlow supplies document packages to RagFlow. AgentFlow uses DocFlow for ingestion, RagFlow for citations, and GPUFlow for a playbook task graph with simulated resource budgets.](./assets/flow-project-map.svg)
+<summary><strong>Engineering details</strong></summary>
 
 - **GPUFlow** tracks RAM, VRAM, and model residency on a single host. [v0.3.0 release](https://github.com/DenizEryilmaz/GPUFlow/releases/tag/v0.3.0)
 - **DocFlow** uses PyMuPDF for native extraction and Docling for layout analysis and OCR. Its optional GPUFlow adapter schedules batch stages. PyMuPDF reached 0.944 Turkish diacritic recall on the same OCRTurk corpus. [GPUFlow adapter](https://github.com/DenizEryilmaz/DocFlow/blob/main/src/docflow/integrations/gpuflow_adapter.py)

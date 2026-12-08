@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="296" viewBox="0 0 560 296" role="img" aria-labelledby="title desc">
+  <title id="title">AgentFlow approval workflow</title>
+  <desc id="desc">AgentFlow drafts an action from Odoo records and document citations. A person submits it and a different authorized reviewer approves it. The worker then rechecks the live Odoo record before writing.</desc>
+  <rect x="1" y="1" width="558" height="294" rx="18" fill="#101b2c" stroke="#35445c" stroke-width="2"/>
+  <g fill="none" stroke="#77e0ca" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M252 65H304"/>
+    <path d="M424 108V147H136V184"/>
+    <path d="M252 231H304"/>
+  </g>
+  <g fill="#77e0ca">
+    <path d="M296 59L305 65L296 71Z"/>
+    <path d="M130 175L136 185L142 175Z"/>
+    <path d="M296 225L305 231L296 237Z"/>
+  </g>
+  <g fill="#172538" stroke="#3d526e" stroke-width="1.5">
+    <rect x="20" y="22" width="232" height="86" rx="11"/>
+    <rect x="308" y="22" width="232" height="86" rx="11"/>
+    <rect x="20" y="188" width="232" height="86" rx="11" fill="#2b261d" stroke="#a3804c"/>
+    <rect x="308" y="188" width="232" height="86" rx="11"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <g fill="#f2f6fc" font-size="26" font-weight="700">
+      <text x="36" y="58">Evidence</text>
+      <text x="324" y="58">Action draft</text>
+      <text x="36" y="224" fill="#f3d6a1">Human approval</text>
+      <text x="324" y="224">Odoo write</text>
+    </g>
+    <g fill="#b6c4d8" font-size="18">
+      <text x="36" y="84">Odoo + cited sources</text>
+      <text x="324" y="84">Submitted for review</text>
+      <text x="36" y="250" fill="#dbc7aa">Separate approver</text>
+      <text x="324" y="250">After a live record check</text>
+    </g>
+  </g>
+</svg>
