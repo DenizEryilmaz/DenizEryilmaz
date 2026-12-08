@@ -1,3 +1,5 @@
+<div align="center">
+
 # Deniz Eryılmaz
 
 **Applied AI & Machine Learning Engineer**
@@ -29,9 +31,13 @@ Builds multi-scene videos with a storyboard, local narration, and synchronized c
 
 ### Inference and document tools
 
-- **[GPUFlow](https://github.com/DenizEryilmaz/GPUFlow)** — Schedules local inference on one GPU and resumes from verified checkpoints. [23 → 2 model switches in simulation](https://github.com/DenizEryilmaz/GPUFlow#standalone-example)
-- **[DocFlow](https://github.com/DenizEryilmaz/DocFlow)** — Turns PDFs and scans into structured text, tables, and page coordinates. [0.846 token F1 on 180 OCRTurk pages](https://github.com/DenizEryilmaz/DocFlow/blob/main/benchmarks/runs/external_ocrturk/summary.json)
-- **[RagFlow](https://github.com/DenizEryilmaz/RagFlow)** — Searches document revisions and returns page-level citations. [Local demo and Ollama setup](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md)
+**[GPUFlow](https://github.com/DenizEryilmaz/GPUFlow)** — Schedules local inference on one GPU and resumes from verified checkpoints. [23 → 2 model switches in simulation](https://github.com/DenizEryilmaz/GPUFlow#standalone-example)
+
+**[DocFlow](https://github.com/DenizEryilmaz/DocFlow)** — Turns PDFs and scans into structured text, tables, and page coordinates. [0.846 token F1 on 180 OCRTurk pages](https://github.com/DenizEryilmaz/DocFlow/blob/main/benchmarks/runs/external_ocrturk/summary.json)
+
+**[RagFlow](https://github.com/DenizEryilmaz/RagFlow)** — Searches document revisions and returns page-level citations. [Local demo and Ollama setup](https://github.com/DenizEryilmaz/RagFlow/blob/main/docs/quick-start.md)
+
+</div>
 
 <details>
 <summary><strong>Engineering details</strong></summary>
@@ -43,8 +49,12 @@ Builds multi-scene videos with a storyboard, local narration, and synchronized c
 
 </details>
 
+<div align="center">
+
 ## Research
 
 **Neurosymbolic modeling of mixed-gamble decisions.** Across five fits on different data splits, the combined cognitive and neural score agreed in sign on **94.79%** of trials. The neural correction agreed on **67.59%**. [Study and evaluation](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
 
 [![Sign agreement across data splits and across training seeds on a fixed split, comparing the combined decision score with the neural correction](https://raw.githubusercontent.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling/46f63e3b5f5f6c53eaa49c5a2da3f53cbc6bed08/assets/sign-agreement.png)](https://github.com/DenizEryilmaz/Neurosymbolic-Mixed-Gamble-Modeling#explanation-stability)
+
+</div>
